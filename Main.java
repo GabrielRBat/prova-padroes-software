@@ -1,12 +1,13 @@
 public class Main {
     public static void main(String[] args) {
 
-        RelatorioFactory diario = new RelatorioDiarioFactory();
-        diario.processarRelatorio();
+        AnalisadorRisco analisador = new AnalisadorRisco(new ModeloAgressivo());
+        System.out.println(analisador.analisar(5000, 20000, 30));
 
-        System.out.println();
+        analisador.setModelo(new ModeloModerado());
+        System.out.println(analisador.analisar(5000, 20000, 30));
 
-        RelatorioFactory semanal = new RelatorioSemanalFactory();
-        semanal.processarRelatorio();
+        analisador.setModelo(new ModeloConservador());
+        System.out.println(analisador.analisar(5000, 20000, 30));
     }
 }
